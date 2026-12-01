@@ -1,0 +1,4 @@
+Đặt TẤT CẢ ảnh nhãn vào thư mục này (không tạo thư mục con).
+Tên file đúng như trong dữ liệu, ví dụ:  SP001_Anh01.png   SP001_Anh02.png   SP002_Anh01.png ...
+Có thể dùng .png hoặc .jpg (app tự thử cả hai). Nên nén ảnh trước: xem HUONG_DAN.md, mục 3.
+Có thể xóa file này sau khi đã có ảnh.

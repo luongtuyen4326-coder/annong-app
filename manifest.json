@@ -1,0 +1,38 @@
+{
+  "name": "AnNông — Tra cứu & cảnh báo tình huống dùng thuốc BVTV",
+  "short_name": "AnNông",
+  "description": "Tra cứu 70 sản phẩm thuốc bảo vệ thực vật tại Sơn La và nhận cảnh báo theo tình huống sử dụng",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EFF2ED",
+  "theme_color": "#16231F",
+  "orientation": "portrait",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

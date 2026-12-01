@@ -1,0 +1,1738 @@
+{
+  "schema_version": "1.0.0",
+  "model_name": "AnNong – sàng lọc điều kiện sử dụng (đề xuất nghiên cứu)",
+  "scope": "Điểm mô tả mức cần tăng biện pháp phòng ngừa theo thao tác, KHÔNG phải đo nguy cơ ngộ độc hay xác nhận an toàn",
+  "basis": [
+    "https://www.epa.gov/pesticide-science-and-assessing-pesticide-risks/assessing-human-health-risk-pesticides",
+    "https://www.who.int/publications/i/item/9789240000223",
+    "https://www.epa.gov/pesticide-science-and-assessing-pesticide-risks/occupational-pesticide-handler-exposure-data"
+  ],
+  "scoring_origin": "Trọng số do nhóm KHKT đề xuất để kiểm thử, chưa có bằng chứng thẩm định định lượng",
+  "required_fields": [
+    "product_id",
+    "cong_viec",
+    "bao_ho",
+    "tuan_thu_nhan",
+    "xung_quanh"
+  ],
+  "questions": [
+    {
+      "field": "cong_viec",
+      "label": "Bạn đang làm gì?",
+      "choices": [
+        {
+          "code": "CV00",
+          "label": "Chỉ tra cứu, chưa sử dụng",
+          "points": 0,
+          "stop": false,
+          "message": "Chưa phát sinh tình huống sử dụng thực tế"
+        },
+        {
+          "code": "CV01",
+          "label": "Phun/rải thuốc",
+          "points": 1,
+          "stop": false,
+          "message": "Có khả năng tiếp xúc sương phun, bụi hoặc hạt"
+        },
+        {
+          "code": "CV02",
+          "label": "Pha/chiết thuốc",
+          "points": 2,
+          "stop": false,
+          "message": "Có thể tiếp xúc chế phẩm đậm đặc hoặc bụi khi mở/pha"
+        },
+        {
+          "code": "CV03",
+          "label": "Đặt/thu gom bả",
+          "points": 2,
+          "stop": false,
+          "message": "Cần tránh tay-miệng và bả lọt vào tay trẻ em/vật nuôi"
+        },
+        {
+          "code": "CV04",
+          "label": "Vệ sinh dụng cụ/thu gom bao bì",
+          "points": 2,
+          "stop": false,
+          "message": "Có thể tiếp xúc với lượng hóa chất tồn dư"
+        }
+      ]
+    },
+    {
+      "field": "bao_ho",
+      "label": "Bạn có bảo hộ theo yêu cầu trên nhãn không?",
+      "choices": [
+        {
+          "code": "BH00",
+          "label": "Đủ theo hướng dẫn nhãn",
+          "points": 0,
+          "stop": false,
+          "message": "Duy trì bảo hộ phù hợp với sản phẩm và thao tác"
+        },
+        {
+          "code": "BH02",
+          "label": "Thiếu một phần bảo hộ",
+          "points": 2,
+          "stop": false,
+          "message": "Cần bổ sung đồ bảo hộ trước khi thực hiện"
+        },
+        {
+          "code": "BH04",
+          "label": "Không có bảo hộ",
+          "points": 4,
+          "stop": true,
+          "message": "Không thực hiện thao tác khi thiếu bảo hộ cần thiết"
+        }
+      ]
+    },
+    {
+      "field": "tuan_thu_nhan",
+      "label": "Bạn có làm đúng hướng dẫn trên nhãn không?",
+      "choices": [
+        {
+          "code": "NH00",
+          "label": "Đúng hướng dẫn nhãn đã kiểm tra",
+          "points": 0,
+          "stop": false,
+          "message": "Chỉ dùng theo hướng dẫn đã kiểm tra trên nhãn hiện có"
+        },
+        {
+          "code": "NH02",
+          "label": "Chưa rõ/không đọc được nhãn",
+          "points": 2,
+          "stop": true,
+          "message": "Dừng để đọc hoặc hỏi người có chuyên môn; không tự ước lượng liều"
+        },
+        {
+          "code": "NH04",
+          "label": "Vượt liều/khác hướng dẫn nhãn",
+          "points": 4,
+          "stop": true,
+          "message": "Không sử dụng vượt liều hoặc ngoài hướng dẫn trên nhãn"
+        }
+      ]
+    },
+    {
+      "field": "xung_quanh",
+      "label": "Người, vật nuôi, nguồn nước và điều kiện xung quanh thế nào?",
+      "choices": [
+        {
+          "code": "DK00",
+          "label": "Đã kiểm soát người, vật nuôi và nguồn nước",
+          "points": 0,
+          "stop": false,
+          "message": "Tiếp tục hạn chế phát tán, tránh tiếp xúc của người khác"
+        },
+        {
+          "code": "DK02",
+          "label": "Chưa kiểm tra đủ điều kiện xung quanh",
+          "points": 2,
+          "stop": false,
+          "message": "Cần kiểm tra thời tiết, khoảng cách, người và vật nuôi"
+        },
+        {
+          "code": "DK04",
+          "label": "Có gió cuốn/người gần/nguồn nước bị ảnh hưởng",
+          "points": 4,
+          "stop": true,
+          "message": "Không phun/rải/đặt bả khi có nguy cơ phát tán hoặc tiếp xúc ngoài ý muốn"
+        }
+      ]
+    }
+  ],
+  "formula": "S = cong_viec.points + bao_ho.points + tuan_thu_nhan.points + xung_quanh.points",
+  "bands": [
+    {
+      "min": 0,
+      "max": 2,
+      "id": "M1",
+      "label": "Duy trì phòng hộ",
+      "message": "Điểm thấp không có nghĩa hóa chất an toàn; luôn làm đúng nhãn và dùng bảo hộ."
+    },
+    {
+      "min": 3,
+      "max": 5,
+      "id": "M2",
+      "label": "Cần bổ sung bảo vệ",
+      "message": "Có điều kiện cần khắc phục trước khi thao tác."
+    },
+    {
+      "min": 6,
+      "max": 14,
+      "id": "M3",
+      "label": "Cần khắc phục nhiều yếu tố",
+      "message": "Không nên tiến hành khi chưa xử lý các yếu tố gây phơi nhiễm."
+    }
+  ],
+  "priority_logic": [
+    {
+      "condition": "ANY selected_choice.stop == true",
+      "result": "DUNG",
+      "message": "Dừng và khắc phục điều kiện chưa phù hợp trước khi thao tác."
+    },
+    {
+      "condition": "product.category == 'Diệt chuột' AND cong_viec.code == 'CV01'",
+      "result": "DUNG",
+      "message": "Không sử dụng lựa chọn phun/rải thuốc cho bả chuột; đối chiếu hình thức xử lý trên nhãn."
+    },
+    {
+      "condition": "Missing fields",
+      "result": "CHUA_DU",
+      "message": "Cần chọn đủ 4 câu trả lời; không tính điểm khi chưa đủ."
+    }
+  ],
+  "product_hazard_policy": "Cảnh báo PPDB/GHS hoạt chất chỉ hiển thị như dữ liệu tham khảo bên cạnh điểm thao tác; tuyệt đối không cộng điểm PHT vào công thức và không coi đó là GHS chế phẩm.",
+  "operational_policy": "Không sử dụng điểm số để xác nhận liều lượng, độ an toàn thực phẩm, thời gian cách ly hoặc khả năng được phép sử dụng; cần xem nhãn sản phẩm.",
+  "research_validation": "Cần hỏi chuyên gia chuyên ngành và kiểm thử trên tình huống mô phỏng trước khi công bố tính năng đánh giá rộng rãi.",
+  "products": [
+    {
+      "id": "SP001",
+      "name": "ACTIVO SUPER 648WP",
+      "category": "Trừ bệnh",
+      "formulation": "WP",
+      "active_summary": "Trifloxystrobin: 35 g/kg; Propineb: 613 g/kg",
+      "photo_evidence": "SP_001_025.zip::SP001_Anh01.png; SP_001_025.zip::SP001_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "1 gói 30 g/18–20 lít nước; khi bệnh nặng nhãn ghi 2 gói/18–20 lít",
+      "label_preharvest_interval_if_read": "7 ngày (xoài: 5 ngày)",
+      "exposure_routes_reference": "Bụi lúc cân pha; sương phun; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {
+        "Trifloxystrobin": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB cảnh báo độc tính với cá, Daphnia và ảnh hưởng sinh sản/phát triển",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/664.htm"
+        },
+        "Propineb": {
+          "environmental_fate": "Thấp (*)",
+          "ecotoxicity": "Vừa",
+          "human_health": "Vừa",
+          "summary": "PPDB ghi nhận dấu hiệu liên quan độc tính mạn, nội tiết và sinh sản/phát triển; một số dữ liệu môi trường còn thiếu",
+          "caution": "(*) Mức PHT thấp chỉ nói về đặc tính lưu tồn đã đánh giá, KHÔNG có nghĩa an toàn",
+          "source": "https://aeru.herts.ac.uk/aeru/iupac/Reports/552.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/552.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/664.htm"
+    },
+    {
+      "id": "SP002",
+      "name": "AGRISHOP SIÊU DIỆT CHUỘT – FORWARAT 0.005% WAX BLOCK",
+      "category": "Diệt chuột",
+      "formulation": "WAX BLOCK",
+      "active_summary": "Brodifacoum: 0,005% w/w",
+      "photo_evidence": "SP_001_025.zip::SP002_Anh01.png; SP_001_025.zip::SP002_Anh02.jpg",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Nuốt nhầm; tiếp xúc tay–miệng; tiếp xúc da",
+      "exposure_prevention_reference": "Kiểm soát vị trí đặt bả, thu gom bả và xác động vật theo nhãn; tránh động vật không mục tiêu.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/87.htm"
+    },
+    {
+      "id": "SP003",
+      "name": "THUỐC TRỪ SÂU ALFACUA 10EC",
+      "category": "Trừ sâu/côn trùng/nhện",
+      "formulation": "EC",
+      "active_summary": "alpha-Cypermethrin: 10% w/w",
+      "photo_evidence": "SP_001_025.zip::SP003_Anh01.png; SP_001_025.zip::SP003_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "alpha-Cypermethrin": {
+          "environmental_fate": "Cao",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB cảnh báo độc tính với thủy sinh, ong và động vật có vú",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/24.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/24.htm"
+    },
+    {
+      "id": "SP004",
+      "name": "THUỐC TRỪ BỆNH – ALIETTE 800WG",
+      "category": "Trừ bệnh",
+      "formulation": "WG",
+      "active_summary": "Fosetyl-aluminium: 800 g/kg",
+      "photo_evidence": "SP_001_025.zip::SP004_Anh01.png; SP_001_025.zip::SP004_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Bụi trong lúc cân/pha; sương hoặc hạt phát tán; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/363.htm"
+    },
+    {
+      "id": "SP006",
+      "name": "ANHEAD 12GR – THUỐC TRỪ ỐC",
+      "category": "Trừ ốc",
+      "formulation": "GR",
+      "active_summary": "Metaldehyde: 12% w/w",
+      "photo_evidence": "SP_001_025.zip::SP006_Anh01.png; SP_001_025.zip::SP006_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Bụi trong lúc cân/pha; sương hoặc hạt phát tán; da/mắt",
+      "exposure_prevention_reference": "Giữ bả tránh xa trẻ em và động vật; không để bả lan ra nguồn nước.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/446.htm"
+    },
+    {
+      "id": "SP009",
+      "name": "THUỐC TRỪ BỆNH – ANTRACOL 70WP",
+      "category": "Trừ bệnh",
+      "formulation": "WP",
+      "active_summary": "Propineb: 700 g/kg, hàm lượng kẽm đồng thời có kẽm (Zn) [cần xác minh hàm lượng]",
+      "photo_evidence": "SP_001_025.zip::SP009_Anh01.png; SP_001_025.zip::SP009_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Bụi trong lúc cân/pha; sương hoặc hạt phát tán; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {
+        "Propineb": {
+          "environmental_fate": "Thấp (*)",
+          "ecotoxicity": "Vừa",
+          "human_health": "Vừa",
+          "summary": "PPDB ghi nhận dấu hiệu liên quan độc tính mạn, nội tiết và sinh sản/phát triển; một số dữ liệu môi trường còn thiếu",
+          "caution": "(*) Mức PHT thấp chỉ nói về đặc tính lưu tồn đã đánh giá, KHÔNG có nghĩa an toàn",
+          "source": "https://aeru.herts.ac.uk/aeru/iupac/Reports/552.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/552.htm"
+    },
+    {
+      "id": "SP010",
+      "name": "THUỐC TRỪ BỆNH – ANVILANDO 5SC",
+      "category": "Trừ bệnh",
+      "formulation": "SC",
+      "active_summary": "Hexaconazole: 5% w/w",
+      "photo_evidence": "SP_001_025.zip::SP010_Anh01.png; SP_001_025.zip::SP010_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/382.htm"
+    },
+    {
+      "id": "SP011",
+      "name": "THUỐC TRỪ CỎ – ARMAIZE XTRA 88WG",
+      "category": "Trừ cỏ",
+      "formulation": "WG",
+      "active_summary": "Atrazine: 76% w/w; Mesotrione: 12% w/w",
+      "photo_evidence": "SP_001_025.zip::SP011_Anh01.png; SP_001_025.zip::SP011_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Bụi trong lúc cân/pha; sương hoặc hạt phát tán; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/43.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/442.htm"
+    },
+    {
+      "id": "SP013",
+      "name": "AUSCHET 80WP",
+      "category": "Chưa xác định sản phẩm",
+      "formulation": "WP",
+      "active_summary": "Nitenpyram: 40% w/w; Pymetrozine: 40% w/w",
+      "photo_evidence": "SP_001_025.zip::SP013_Anh01.png; SP_001_025.zip::SP013_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Bụi trong lúc cân/pha; sương hoặc hạt phát tán; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/1612.htm; https://aeru.herts.ac.uk/aeru/iupac/Reports/562.htm"
+    },
+    {
+      "id": "SP016",
+      "name": "BISECTOR 500EC",
+      "category": "Trừ sâu",
+      "formulation": "EC",
+      "active_summary": "Dimethoate: 400 g/L; Fenobucarb: 100 g/L",
+      "photo_evidence": "SP_001_025.zip::SP016_Anh01.png; SP_001_025.zip::SP016_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "Bọ trĩ/lúa 1,0 lít/ha; bọ xít hôi/lúa 1,2 lít/ha; rầy nâu/lúa 1,5 lít/ha; sâu khoang/lạc 0,9 lít/ha; rệp sáp/cà phê 0,3–0,4%; 25 ml/16–25 lít nước",
+      "label_preharvest_interval_if_read": "14 ngày",
+      "exposure_routes_reference": "Văng bắn khi pha; sương phun; da/mắt, hô hấp",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Dimethoate": {
+          "environmental_fate": "Cao",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB ghi nhận ức chế acetylcholinesterase, ảnh hưởng sinh sản/phát triển và độc với chim/ong",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/244.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/1183.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/244.htm"
+    },
+    {
+      "id": "SP018",
+      "name": "BỌ TRĨ 360 – GOLDRA 250WG",
+      "category": "Chưa xác định sản phẩm",
+      "formulation": "WG",
+      "active_summary": "Thiamethoxam: 240 g/kg; Acetamiprid: 10 g/kg",
+      "photo_evidence": "SP_001_025.zip::SP018_Anh01.png; SP_001_025.zip::SP018_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Bụi trong lúc cân/pha; sương hoặc hạt phát tán; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {
+        "Thiamethoxam": {
+          "environmental_fate": "Cao",
+          "ecotoxicity": "Cao",
+          "human_health": "Vừa",
+          "summary": "PPDB cảnh báo khả năng di chuyển trong môi trường nước và độc tính với ong",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/631.htm"
+        },
+        "Acetamiprid": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Cao",
+          "human_health": "Vừa",
+          "summary": "PPDB cảnh báo độc tính với chim và giun đất; tín hiệu ảnh hưởng sinh sản/phát triển",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/11.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/11.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/631.htm"
+    },
+    {
+      "id": "SP021",
+      "name": "BROMA 0,005AB",
+      "category": "Chưa xác định sản phẩm",
+      "formulation": "Chưa xác định",
+      "active_summary": "Bromadiolone: 0,005% w/w",
+      "photo_evidence": "SP_001_025.zip::SP021_Anh01.png; SP_001_025.zip::SP021_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Nuốt nhầm; tiếp xúc tay–miệng; tiếp xúc da",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/89.htm"
+    },
+    {
+      "id": "SP022",
+      "name": "CAMEL 860WP",
+      "category": "Trừ bệnh",
+      "formulation": "WP",
+      "active_summary": "Tricyclazole: 410 g/kg; Isoprothiolane: 420 g/kg; Hexaconazole: 30 g/kg",
+      "photo_evidence": "SP_001_025.zip::SP022_Anh01.png; SP_001_025.zip::SP022_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "0,32 kg/ha; 16 g/bình 16–20 lít nước",
+      "label_preharvest_interval_if_read": "10 ngày",
+      "exposure_routes_reference": "Bụi lúc cân pha; sương phun; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/408.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/382.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/660.htm"
+    },
+    {
+      "id": "SP023",
+      "name": "CARLOTTA 80WG – SẠCH BỆNH",
+      "category": "Chưa xác định sản phẩm",
+      "formulation": "WG",
+      "active_summary": "Dimethomorph: 80% w/w",
+      "photo_evidence": "SP_001_025.zip::SP023_Anh01.png; SP_001_025.zip::SP023_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Bụi trong lúc cân/pha; sương hoặc hạt phát tán; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/245.htm"
+    },
+    {
+      "id": "SP024",
+      "name": "THUỐC TRỪ BỆNH CEVYA 400SC",
+      "category": "Trừ bệnh",
+      "formulation": "SC",
+      "active_summary": "Mefentrifluconazole: 400 g/L",
+      "photo_evidence": "SP_001_025.zip::SP024_Anh01.png; SP_001_025.zip::SP024_Anh02.png; SP_001_025.zip::SP024_Anh03.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/3098.htm"
+    },
+    {
+      "id": "SP025",
+      "name": "THUỐC TRỪ SÂU CHECKSAU TSC 500EC",
+      "category": "Trừ sâu/côn trùng/nhện",
+      "formulation": "SC",
+      "active_summary": "Profenofos: 400 g/L; Permethrin: 100 g/L",
+      "photo_evidence": "SP_001_025.zip::SP025_Anh01.png; SP_001_025.zip::SP025_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/515.htm; https://aeru.herts.ac.uk/aeru/iupac/Reports/538.htm"
+    },
+    {
+      "id": "SP027",
+      "name": "COCHAY 200SL",
+      "category": "Trừ cỏ",
+      "formulation": "SL",
+      "active_summary": "Diquat dibromide: 200 g/L",
+      "photo_evidence": "SP_026_050.zip::SP027_Anh01.png; SP_026_050.zip::SP027_Anh02.png",
+      "evidence_level": "A2 – Đã đọc tên và thành phần trên nhãn (chưa đọc hết mặt sau)",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/256.htm"
+    },
+    {
+      "id": "SP028",
+      "name": "CÔNG PHÁ – MOSFLANNONG 600WG",
+      "category": "Trừ sâu",
+      "formulation": "WG",
+      "active_summary": "Acetamiprid: 600 g/kg",
+      "photo_evidence": "SP_026_050.zip::SP028_Anh01.png; SP_026_050.zip::SP028_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "2 bình/1.000 m² theo hướng dẫn trên nhãn; 8–10 g/bình 20 lít",
+      "label_preharvest_interval_if_read": "Không sử dụng kể từ khi lúa trỗ (không ghi số ngày)",
+      "exposure_routes_reference": "Bụi lúc cân pha; sương phun; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {
+        "Acetamiprid": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Cao",
+          "human_health": "Vừa",
+          "summary": "PPDB cảnh báo độc tính với chim và giun đất; tín hiệu ảnh hưởng sinh sản/phát triển",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/11.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/11.htm"
+    },
+    {
+      "id": "SP029",
+      "name": "CYFAMO 300SC",
+      "category": "Chưa xác định sản phẩm",
+      "formulation": "SC",
+      "active_summary": "Cyazofamid: 100 g/L; Flumorph: 200 g/L , Phụ gia đặc biệt: 700 g/L",
+      "photo_evidence": "SP_026_050.zip::SP029_Anh01.png; SP_026_050.zip::SP029_Anh02.png; SP_026_050.zip::SP029_Anh03.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/1217.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/186.htm"
+    },
+    {
+      "id": "SP030",
+      "name": "THUỐC TRỪ SÂU CYFITOX 300EC",
+      "category": "Trừ sâu/côn trùng/nhện",
+      "formulation": "EC",
+      "active_summary": "Dimethoate: 280 g/L; alpha-Cypermethrin: 20 g/L",
+      "photo_evidence": "SP_026_050.zip::SP030_Anh01.png; SP_026_050.zip::SP030_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Dimethoate": {
+          "environmental_fate": "Cao",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB ghi nhận ức chế acetylcholinesterase, ảnh hưởng sinh sản/phát triển và độc với chim/ong",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/244.htm"
+        },
+        "alpha-Cypermethrin": {
+          "environmental_fate": "Cao",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB cảnh báo độc tính với thủy sinh, ong và động vật có vú",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/24.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/24.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/244.htm"
+    },
+    {
+      "id": "SP031",
+      "name": "CYO SUPER 200WP",
+      "category": "Trừ sâu",
+      "formulation": "WP",
+      "active_summary": "Dinotefuran: 200 g/kg",
+      "photo_evidence": "SP_026_050.zip::SP031_Anh01.png; SP_026_050.zip::SP031_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "Lúa: 260 g/ha; dưa chuột: 250 g/ha; chè: 250 g/ha",
+      "label_preharvest_interval_if_read": "Lúa, dưa chuột: 7 ngày; chè: 3 ngày",
+      "exposure_routes_reference": "Bụi lúc cân pha; sương phun; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {
+        "Dinotefuran": {
+          "environmental_fate": "Cao",
+          "ecotoxicity": "Cao",
+          "human_health": "Vừa",
+          "summary": "PPDB cảnh báo nguy cơ rửa trôi, độc tính với ong và giun đất",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/1195.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/1195.htm"
+    },
+    {
+      "id": "SP034",
+      "name": "THUỐC TRỪ CỎ ĐẦU TRÂU SƠN LA 200 – GLUFOSINATE AMMONIUM 200G/L",
+      "category": "Trừ cỏ",
+      "formulation": "Chưa xác định",
+      "active_summary": "Glufosinate-ammonium: 200 g/L",
+      "photo_evidence": "SP_026_050.zip::SP034_Anh01.png; SP_026_050.zip::SP034_Anh02.png; SP_026_050.zip::SP034_Anh03.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Da/mắt; hít hoặc nuốt nhầm tùy dạng và thao tác",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Glufosinate-ammonium": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Vừa",
+          "human_health": "Cao",
+          "summary": "PPDB ghi nhận tín hiệu ảnh hưởng sinh sản/phát triển và thần kinh",
+          "caution": "PHT là cảnh báo mối nguy của hoạt chất, không phải mức rủi ro sản phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/372.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/372.htm"
+    },
+    {
+      "id": "SP035",
+      "name": "DECIS 2.5EC REPEL – BAYER",
+      "category": "Chưa xác định sản phẩm",
+      "formulation": "EC",
+      "active_summary": "Deltamethrin: 25 g/L , phụ gia: 975 g/L",
+      "photo_evidence": "SP_026_050.zip::SP035_Anh01.png; SP_026_050.zip::SP035_Anh02.png; SP_026_050.zip::SP035_Anh03.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/205.htm"
+    },
+    {
+      "id": "SP038",
+      "name": "DROPER 400WP",
+      "category": "Trừ cỏ",
+      "formulation": "WP",
+      "active_summary": "Bensulfuron-methyl: 40 g/kg; Pretilachlor: 360 g/kg",
+      "photo_evidence": "SP_026_050.zip::SP038_Anh01.png; SP_026_050.zip::SP038_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "0,8–1,2 kg/ha; Phun sau khi sạ 1–4 ngày",
+      "label_preharvest_interval_if_read": "Không xác định (theo nhãn)",
+      "exposure_routes_reference": "Bụi lúc cân pha; sương phun; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/534.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/68.htm"
+    },
+    {
+      "id": "SP039",
+      "name": "DT – BAN MÊ 650WG",
+      "category": "Trừ sâu",
+      "formulation": "WG",
+      "active_summary": "Buprofezin: 150 g/kg; Pymetrozine: 500 g/kg",
+      "photo_evidence": "SP_026_050.zip::SP039_Anh01.png; SP_026_050.zip::SP039_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "300 g/ha",
+      "label_preharvest_interval_if_read": "14 ngày",
+      "exposure_routes_reference": "Bụi lúc cân pha; sương phun; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/100.htm; https://aeru.herts.ac.uk/aeru/iupac/Reports/562.htm"
+    },
+    {
+      "id": "SP041",
+      "name": "EMACAO-TP 75WG – SÓC NÂU",
+      "category": "Trừ sâu",
+      "formulation": "WG",
+      "active_summary": "Emamectin benzoate: 75 g/kg",
+      "photo_evidence": "SP_026_050.zip::SP041_Anh01.jpg; SP_026_050.zip::SP041_Anh02.jpg",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "125 g/ha; 10 g/bình 16–25 lít nước",
+      "label_preharvest_interval_if_read": "7 ngày",
+      "exposure_routes_reference": "Bụi lúc cân pha; sương phun; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {
+        "Emamectin benzoate": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB ghi nhận nguy hại cấp tính đối với động vật có vú, chim và ong",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/1326.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/1326.htm"
+    },
+    {
+      "id": "SP042",
+      "name": "THUỐC TRỪ SÂU EXCEED 440EC (HIỆU CHIẾN THẮNG)",
+      "category": "Trừ sâu/côn trùng/nhện",
+      "formulation": "EC",
+      "active_summary": "Profenofos: 400 g/L; Cypermethrin: 40 g/L",
+      "photo_evidence": "SP_026_050.zip::SP042_Anh01.png; SP_026_050.zip::SP042_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/538.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/197.htm"
+    },
+    {
+      "id": "SP043",
+      "name": "FAMYCINUSA 100WP",
+      "category": "Trừ bệnh",
+      "formulation": "WP",
+      "active_summary": "Kasugamycin: 10 g/kg; Ningnanmycin: 40 g/kg; Streptomycin sulfate: 50 g/kg",
+      "photo_evidence": "SP_026_050.zip::SP043_Anh01.png; SP_026_050.zip::SP043_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "400 g/ha; 10 g/bình 18–20 lít nước",
+      "label_preharvest_interval_if_read": "7 ngày",
+      "exposure_routes_reference": "Bụi lúc cân pha; sương phun; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/2195.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/2472.htm; https://pubchem.ncbi.nlm.nih.gov/compound/44588235"
+    },
+    {
+      "id": "SP044",
+      "name": "THUỐC TRỪ CỎ – FINA KING 24OD",
+      "category": "Trừ cỏ",
+      "formulation": "OD",
+      "active_summary": "Fluoroglycofen-ethyl: 1.5% w/w; Glufosinate-ammonium: 22.5% w/w",
+      "photo_evidence": "SP_026_050.zip::SP044_Anh01.png; SP_026_050.zip::SP044_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Glufosinate-ammonium": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Vừa",
+          "human_health": "Cao",
+          "summary": "PPDB ghi nhận tín hiệu ảnh hưởng sinh sản/phát triển và thần kinh",
+          "caution": "PHT là cảnh báo mối nguy của hoạt chất, không phải mức rủi ro sản phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/372.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/372.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/4075.htm"
+    },
+    {
+      "id": "SP045",
+      "name": "FITTOC SUPER 90EC",
+      "category": "Chưa xác định sản phẩm",
+      "formulation": "EC",
+      "active_summary": "Emamectin benzoate: 45 g/L; Lambda-cyhalothrin: 45 g/L",
+      "photo_evidence": "SP_026_050.zip::SP045_Anh01.png; SP_026_050.zip::SP045_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Emamectin benzoate": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB ghi nhận nguy hại cấp tính đối với động vật có vú, chim và ong",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/1326.htm"
+        },
+        "Lambda-cyhalothrin": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB cảnh báo độc tính đối với cá, động vật thủy sinh, ong và động vật có vú",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/415.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/1326.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/415.htm"
+    },
+    {
+      "id": "SP046",
+      "name": "FLINT PRO 648WG",
+      "category": "Trừ bệnh",
+      "formulation": "WG",
+      "active_summary": "Propineb: 613 g/kg; Trifloxystrobin: 35 g/kg",
+      "photo_evidence": "SP_026_050.zip::SP046_Anh01.png; SP_026_050.zip::SP046_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "Lúa: 1 kg/ha; dưa chuột/ớt/dưa hấu: 1,25 kg/ha; xoài và cây khác: theo bảng nhãn; 62,5 g/bình 25 lít (cho lúa và một số cây ghi trên nhãn)",
+      "label_preharvest_interval_if_read": "Xoài: 5 ngày; cây trồng khác: 7 ngày",
+      "exposure_routes_reference": "Bụi lúc cân pha; sương phun; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {
+        "Propineb": {
+          "environmental_fate": "Thấp (*)",
+          "ecotoxicity": "Vừa",
+          "human_health": "Vừa",
+          "summary": "PPDB ghi nhận dấu hiệu liên quan độc tính mạn, nội tiết và sinh sản/phát triển; một số dữ liệu môi trường còn thiếu",
+          "caution": "(*) Mức PHT thấp chỉ nói về đặc tính lưu tồn đã đánh giá, KHÔNG có nghĩa an toàn",
+          "source": "https://aeru.herts.ac.uk/aeru/iupac/Reports/552.htm"
+        },
+        "Trifloxystrobin": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB cảnh báo độc tính với cá, Daphnia và ảnh hưởng sinh sản/phát triển",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/664.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/552.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/664.htm"
+    },
+    {
+      "id": "SP047",
+      "name": "THUỐC TRỪ SÂU FOSZATEHA 30CS (VUA TUYẾN TRÙNG)",
+      "category": "Trừ sâu/côn trùng/nhện",
+      "formulation": "CS",
+      "active_summary": "Fosthiazate: 30% w/w",
+      "photo_evidence": "SP_026_050.zip::SP047_Anh01.png; SP_026_050.zip::SP047_Anh02.png; SP_026_050.zip::SP047_Anh03.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/364.htm"
+    },
+    {
+      "id": "SP048",
+      "name": "GLUFONATE 200SL",
+      "category": "Trừ cỏ",
+      "formulation": "SL",
+      "active_summary": "Glufosinate-ammonium: 200 g/L",
+      "photo_evidence": "SP_026_050.zip::SP048_Anh01.png; SP_026_050.zip::SP048_Anh02.png; SP_026_050.zip::SP048_Anh03.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "3 lít/ha; 100–150 ml/bình 16–25 lít",
+      "label_preharvest_interval_if_read": "Không xác định (theo nhãn)",
+      "exposure_routes_reference": "Văng bắn khi pha; sương phun; da/mắt, hô hấp",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Glufosinate-ammonium": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Vừa",
+          "human_health": "Cao",
+          "summary": "PPDB ghi nhận tín hiệu ảnh hưởng sinh sản/phát triển và thần kinh",
+          "caution": "PHT là cảnh báo mối nguy của hoạt chất, không phải mức rủi ro sản phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/372.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/372.htm"
+    },
+    {
+      "id": "SP051",
+      "name": "THUỐC TRỪ SÂU HABIRIN 25EC (HIỆU CHIẾN THẮNG KIẾN LỬA)",
+      "category": "Trừ sâu/côn trùng/nhện",
+      "formulation": "EC",
+      "active_summary": "Bifenthrin: 25 g/L",
+      "photo_evidence": "SP_051_075.zip::SP051_Anh01.png; SP_051_075.zip::SP051_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/78.htm"
+    },
+    {
+      "id": "SP054",
+      "name": "HIỆU BI 58 (FITEX 300EC)",
+      "category": "Chưa xác định sản phẩm",
+      "formulation": "EC",
+      "active_summary": "Dimethoate: 286 g/L; Lambda-cyhalothrin: 14 g/L",
+      "photo_evidence": "SP_051_075.zip::SP054_Anh01.png; SP_051_075.zip::SP054_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Dimethoate": {
+          "environmental_fate": "Cao",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB ghi nhận ức chế acetylcholinesterase, ảnh hưởng sinh sản/phát triển và độc với chim/ong",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/244.htm"
+        },
+        "Lambda-cyhalothrin": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB cảnh báo độc tính đối với cá, động vật thủy sinh, ong và động vật có vú",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/415.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/244.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/415.htm"
+    },
+    {
+      "id": "SP055",
+      "name": "HIỆU CHIẾN THẮNG BỌ TRĨ (SAMPYER 360SC)",
+      "category": "Chưa xác định sản phẩm",
+      "formulation": "SC",
+      "active_summary": "Chlorfenapyr: 360 g/l",
+      "photo_evidence": "SP_051_075.zip::SP055_Anh01.png; SP_051_075.zip::SP055_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/136.htm"
+    },
+    {
+      "id": "SP057",
+      "name": "HIỆU SẠCH BỆNH SÁNG MÃ (STOP SICK)",
+      "category": "Chưa xác định sản phẩm",
+      "formulation": "Chưa xác định",
+      "active_summary": "Azoxystrobin: 250 g/L; Difenoconazole: 150 g/L",
+      "photo_evidence": "SP_051_075.zip::SP057_Anh01.png; SP_051_075.zip::SP057_Anh02.png; SP_051_075.zip::SP057_Anh03.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Da/mắt; hít hoặc nuốt nhầm tùy dạng và thao tác",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Azoxystrobin": {
+          "environmental_fate": "Cao",
+          "ecotoxicity": "Vừa",
+          "human_health": "Vừa",
+          "summary": "PPDB cảnh báo nguy cơ lưu tồn và rửa trôi; có dữ liệu độc tính sinh thái",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/54.htm"
+        },
+        "Difenoconazole": {
+          "environmental_fate": "Cao",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB ghi nhận nguy hại với chim và Daphnia khi phơi nhiễm mạn; dấu hiệu gây rối loạn nội tiết",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/230.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/230.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/54.htm"
+    },
+    {
+      "id": "SP058",
+      "name": "HIỆU TRÁI CÀ ĐỎ USA (VAPOKO 250SC)",
+      "category": "Chưa xác định sản phẩm",
+      "formulation": "SC",
+      "active_summary": "Lambda-cyhalothrin: 110 g/L; Thiamethoxam: 140 g/L",
+      "photo_evidence": "SP_051_075.zip::SP058_Anh01.png; SP_051_075.zip::SP058_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Lambda-cyhalothrin": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB cảnh báo độc tính đối với cá, động vật thủy sinh, ong và động vật có vú",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/415.htm"
+        },
+        "Thiamethoxam": {
+          "environmental_fate": "Cao",
+          "ecotoxicity": "Cao",
+          "human_health": "Vừa",
+          "summary": "PPDB cảnh báo khả năng di chuyển trong môi trường nước và độc tính với ong",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/631.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/415.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/631.htm"
+    },
+    {
+      "id": "SP059",
+      "name": "HIỆU TRĨ ĐỎ NIKCO (ZIGEN 15SC SUPER)",
+      "category": "Chưa xác định sản phẩm",
+      "formulation": "SC",
+      "active_summary": "Tolfenpyrad: 15% w/w",
+      "photo_evidence": "SP_051_075.zip::SP059_Anh01.png; SP_051_075.zip::SP059_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Tolfenpyrad": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Cao",
+          "human_health": "Vừa",
+          "summary": "PPDB cảnh báo độc tính đối với chim, cá, Daphnia và độc tính cấp tính ở động vật có vú",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/1687.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/1687.htm"
+    },
+    {
+      "id": "SP060",
+      "name": "BOEMA 50WG",
+      "category": "Trừ sâu",
+      "formulation": "WG",
+      "active_summary": "Emamectin benzoate: 50 g/kg",
+      "photo_evidence": "SP_051_075.zip::SP060_Anh01.jpg; SP_051_075.zip::SP060_Anh02.jpg",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "Lúa: 150–200 g/ha; bắp cải: 150 g/ha; Lúa: 5–10 g/bình 16–20 lít; bắp cải: 5–7 g/bình 16–20 lít",
+      "label_preharvest_interval_if_read": "7 ngày",
+      "exposure_routes_reference": "Bụi lúc cân pha; sương phun; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {
+        "Emamectin benzoate": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB ghi nhận nguy hại cấp tính đối với động vật có vú, chim và ong",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/1326.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/1326.htm"
+    },
+    {
+      "id": "SP061",
+      "name": "THUỐC TRỪ SÂU INCIPIO 100DC",
+      "category": "Trừ sâu/côn trùng/nhện",
+      "formulation": "Chưa xác định",
+      "active_summary": "Isocycloseram: 100 g/L",
+      "photo_evidence": "SP_051_075.zip::SP061_Anh01.png; SP_051_075.zip::SP061_Anh02.png; SP_051_075.zip::SP061_Anh03.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Da/mắt; hít hoặc nuốt nhầm tùy dạng và thao tác",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/3194.htm"
+    },
+    {
+      "id": "SP062",
+      "name": "THUỐC TRỪ SÂU ITARAY 10SC",
+      "category": "Trừ sâu/côn trùng/nhện",
+      "formulation": "SC",
+      "active_summary": "Flonicamid: 10% w/w",
+      "photo_evidence": "SP_051_075.zip::SP062_Anh01.png; SP_051_075.zip::SP062_Anh02.png; SP_051_075.zip::SP062_Anh03.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/321.htm"
+    },
+    {
+      "id": "SP063",
+      "name": "JANEIRO 25WP – VUA BỌ RẦY",
+      "category": "Trừ sâu",
+      "formulation": "WP",
+      "active_summary": "Pymetrozine: 25% w/w",
+      "photo_evidence": "SP_051_075.zip::SP063_Anh01.png; SP_051_075.zip::SP063_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "0,2 kg/ha; 25 g/bình 16–25 lít",
+      "label_preharvest_interval_if_read": "7 ngày",
+      "exposure_routes_reference": "Bụi lúc cân pha; sương phun; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/562.htm"
+    },
+    {
+      "id": "SP064",
+      "name": "KACIE GOLD 250EC",
+      "category": "Trừ bệnh",
+      "formulation": "EC",
+      "active_summary": "Difenoconazole: 250 g/L",
+      "photo_evidence": "SP_051_075.zip::SP064_Anh01.png; SP_051_075.zip::SP064_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "13,5 ml với 18–25 lít nước; đối với cây họ bầu bí trước ra hoa: 13,5 ml/25 lít",
+      "label_preharvest_interval_if_read": "7 ngày",
+      "exposure_routes_reference": "Văng bắn khi pha; sương phun; da/mắt, hô hấp",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Difenoconazole": {
+          "environmental_fate": "Cao",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB ghi nhận nguy hại với chim và Daphnia khi phơi nhiễm mạn; dấu hiệu gây rối loạn nội tiết",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/230.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/230.htm"
+    },
+    {
+      "id": "SP067",
+      "name": "KHONGRAY 54WP",
+      "category": "Trừ sâu",
+      "formulation": "WP",
+      "active_summary": "Acetamiprid: 24% w/w; Buprofezin: 30% w/w",
+      "photo_evidence": "SP_051_075.zip::SP067_Anh01.png; SP_051_075.zip::SP067_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "0,30–0,35 kg/ha; 15 g/bình 16–20 lít",
+      "label_preharvest_interval_if_read": "Không dùng từ khi lúa trỗ (nhãn không ghi số ngày)",
+      "exposure_routes_reference": "Bụi lúc cân pha; sương phun; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {
+        "Acetamiprid": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Cao",
+          "human_health": "Vừa",
+          "summary": "PPDB cảnh báo độc tính với chim và giun đất; tín hiệu ảnh hưởng sinh sản/phát triển",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/11.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/100.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/11.htm"
+    },
+    {
+      "id": "SP068",
+      "name": "KOKO 25SC",
+      "category": "Trừ bệnh",
+      "formulation": "SC",
+      "active_summary": "Pyraclostrobin: 25% w/w",
+      "photo_evidence": "SP_051_075.zip::SP068_Anh01.png; SP_051_075.zip::SP068_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "15 ml (1 gói)/18–25 lít nước",
+      "label_preharvest_interval_if_read": "7 ngày",
+      "exposure_routes_reference": "Văng bắn khi pha; sương phun; da/mắt, hô hấp",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/564.htm"
+    },
+    {
+      "id": "SP069",
+      "name": "LEDAN 4GR",
+      "category": "Trừ sâu",
+      "formulation": "GR",
+      "active_summary": "Cartap hydrochloride: 40 g/kg (4% w/w)",
+      "photo_evidence": "SP_051_075.zip::SP069_Anh01.png; SP_051_075.zip::SP069_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "15–20 kg/ha; Rải thuốc đều trên mặt ruộng",
+      "label_preharvest_interval_if_read": "14 ngày",
+      "exposure_routes_reference": "Hạt/bụi khi rải; da, tay, mắt; nuốt nhầm",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/3169.htm"
+    },
+    {
+      "id": "SP070",
+      "name": "THUỐC TRỪ BỆNH LINACIN 40SL",
+      "category": "Trừ bệnh",
+      "formulation": "SL",
+      "active_summary": "Ningnanmycin: 38 g/L; Kasugamycin: 2 g/L",
+      "photo_evidence": "SP_051_075.zip::SP070_Anh01.png; SP_051_075.zip::SP070_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/2195.htm; https://pubchem.ncbi.nlm.nih.gov/compound/44588235"
+    },
+    {
+      "id": "SP071",
+      "name": "THUỐC TRỪ BỆNH LORITO 200SC",
+      "category": "Trừ bệnh",
+      "formulation": "SC",
+      "active_summary": "Pydiflumetofen: 75 g/L; Difenoconazole: 125 g/L",
+      "photo_evidence": "SP_051_075.zip::SP071_Anh01.png; SP_051_075.zip::SP071_Anh02.png; SP_051_075.zip::SP071_Anh03.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Difenoconazole": {
+          "environmental_fate": "Cao",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB ghi nhận nguy hại với chim và Daphnia khi phơi nhiễm mạn; dấu hiệu gây rối loạn nội tiết",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/230.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/230.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/3086.htm"
+    },
+    {
+      "id": "SP072",
+      "name": "MAN XANH MB – SANCOZEB 80WP",
+      "category": "Trừ bệnh",
+      "formulation": "WP",
+      "active_summary": "Mancozeb: 800 g/kg",
+      "photo_evidence": "SP_051_075.zip::SP072_Anh01.png; SP_051_075.zip::SP072_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "1–3 kg/ha (theo bảng nhãn); 50 g/18–25 lít nước hoặc 400 g/phuy 200 lít",
+      "label_preharvest_interval_if_read": "7 ngày",
+      "exposure_routes_reference": "Bụi lúc cân pha; sương phun; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/424.htm"
+    },
+    {
+      "id": "SP074",
+      "name": "THUỐC TRỪ BỆNH MI STOP 350SC (HIỆU ATOP 900",
+      "category": "Trừ bệnh",
+      "formulation": "SC",
+      "active_summary": "Azoxystrobin: 200 g/l; Difenoconazole: 150 g/l",
+      "photo_evidence": "SP_051_075.zip::SP074_Anh01.png; SP_051_075.zip::SP074_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Azoxystrobin": {
+          "environmental_fate": "Cao",
+          "ecotoxicity": "Vừa",
+          "human_health": "Vừa",
+          "summary": "PPDB cảnh báo nguy cơ lưu tồn và rửa trôi; có dữ liệu độc tính sinh thái",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/54.htm"
+        },
+        "Difenoconazole": {
+          "environmental_fate": "Cao",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB ghi nhận nguy hại với chim và Daphnia khi phơi nhiễm mạn; dấu hiệu gây rối loạn nội tiết",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/230.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/230.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/54.htm"
+    },
+    {
+      "id": "SP075",
+      "name": "THUỐC TRỪ BỆNH MONCEREN 250SC",
+      "category": "Trừ bệnh",
+      "formulation": "SC",
+      "active_summary": "Pencycuron: 250 g/L",
+      "photo_evidence": "SP_051_075.zip::SP075_Anh01.png; SP_051_075.zip::SP075_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/510.htm"
+    },
+    {
+      "id": "SP076",
+      "name": "MOVENTO 150OD – BAYER",
+      "category": "Chưa xác định sản phẩm",
+      "formulation": "OD",
+      "active_summary": "Spirotetramat: 150 g/L , phụ gia: 850 g/L",
+      "photo_evidence": "SP_076_100.zip::SP076_Anh01.png; SP_076_100.zip::SP076_Anh02.png; SP_076_100.zip::SP076_Anh03.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/1119.htm"
+    },
+    {
+      "id": "SP078",
+      "name": "NATIVO 300SC – BAYER",
+      "category": "Chưa xác định sản phẩm",
+      "formulation": "SC",
+      "active_summary": "Tebuconazole: 200 g/L; Trifloxystrobin: 100 g/L",
+      "photo_evidence": "SP_076_100.zip::SP078_Anh01.png; SP_076_100.zip::SP078_Anh02.png; SP_076_100.zip::SP078_Anh03.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Trifloxystrobin": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB cảnh báo độc tính với cá, Daphnia và ảnh hưởng sinh sản/phát triển",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/664.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/610.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/664.htm"
+    },
+    {
+      "id": "SP079",
+      "name": "NOFACOL 70WP",
+      "category": "Trừ bệnh",
+      "formulation": "WP",
+      "active_summary": "Propineb: 70% w/w",
+      "photo_evidence": "SP_076_100.zip::SP079_Anh01.png; SP_076_100.zip::SP079_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "Nhãn ghi 0,4% (40 g/16–20 lít nước); 40 g/bình 16–20 lít nước",
+      "label_preharvest_interval_if_read": "10 ngày",
+      "exposure_routes_reference": "Bụi lúc cân pha; sương phun; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {
+        "Propineb": {
+          "environmental_fate": "Thấp (*)",
+          "ecotoxicity": "Vừa",
+          "human_health": "Vừa",
+          "summary": "PPDB ghi nhận dấu hiệu liên quan độc tính mạn, nội tiết và sinh sản/phát triển; một số dữ liệu môi trường còn thiếu",
+          "caution": "(*) Mức PHT thấp chỉ nói về đặc tính lưu tồn đã đánh giá, KHÔNG có nghĩa an toàn",
+          "source": "https://aeru.herts.ac.uk/aeru/iupac/Reports/552.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/552.htm"
+    },
+    {
+      "id": "SP080",
+      "name": "NOFARA 35WG – KIẾN VÀNG",
+      "category": "Trừ sâu",
+      "formulation": "WG",
+      "active_summary": "Thiamethoxam: 35% w/w",
+      "photo_evidence": "SP_076_100.zip::SP080_Anh01.png; SP_076_100.zip::SP080_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "50–100 g/phuy 200 lít nước",
+      "label_preharvest_interval_if_read": "14 ngày",
+      "exposure_routes_reference": "Bụi lúc cân pha; sương phun; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {
+        "Thiamethoxam": {
+          "environmental_fate": "Cao",
+          "ecotoxicity": "Cao",
+          "human_health": "Vừa",
+          "summary": "PPDB cảnh báo khả năng di chuyển trong môi trường nước và độc tính với ong",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/631.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/631.htm"
+    },
+    {
+      "id": "SP082",
+      "name": "THUỐC TRỪ SÂU PALMAN 240SC (HIỆU PHƯỢNG HOÀNG LỬA)",
+      "category": "Trừ sâu/côn trùng/nhện",
+      "formulation": "SC",
+      "active_summary": "Spirodiclofen: 240 g/L",
+      "photo_evidence": "SP_076_100.zip::SP082_Anh01.png; SP_076_100.zip::SP082_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/597.htm"
+    },
+    {
+      "id": "SP084",
+      "name": "THUỐC TRỪ SÂU – PESIEU 500SC",
+      "category": "Trừ sâu/côn trùng/nhện",
+      "formulation": "SC",
+      "active_summary": "Diafenthiuron: 500 g/L",
+      "photo_evidence": "SP_076_100.zip::SP084_Anh01.png; SP_076_100.zip::SP084_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/210.htm"
+    },
+    {
+      "id": "SP085",
+      "name": "SUPITOC 250EC – hiệu PICMEC",
+      "category": "Trừ sâu",
+      "formulation": "EC",
+      "active_summary": "Quinalphos: 230 g/L; Lambda-cyhalothrin: 20 g/L",
+      "photo_evidence": "SP_076_100.zip::SP085_Anh01.png; SP_076_100.zip::SP085_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "1,2 lít/ha; 28 ml/bình 25 lít nước",
+      "label_preharvest_interval_if_read": "7 ngày",
+      "exposure_routes_reference": "Văng bắn khi pha; sương phun; da/mắt, hô hấp",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Lambda-cyhalothrin": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB cảnh báo độc tính đối với cá, động vật thủy sinh, ong và động vật có vú",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/415.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/415.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/576.htm"
+    },
+    {
+      "id": "SP086",
+      "name": "PROBICOL 200WP",
+      "category": "Trừ bệnh",
+      "formulation": "WP",
+      "active_summary": "Bismerthiazol: 190 g/kg; Kasugamycin: 10 g/kg",
+      "photo_evidence": "SP_076_100.zip::SP086_Anh01.png; SP_076_100.zip::SP086_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "1,0–1,2 kg/ha; 28 g/bình 18–25 lít nước",
+      "label_preharvest_interval_if_read": "10 ngày",
+      "exposure_routes_reference": "Bụi lúc cân pha; sương phun; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/2195.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/3106.htm"
+    },
+    {
+      "id": "SP087",
+      "name": "THUỐC TRỪ SÂU – PRODIFES 5.8EC (HIỆU TRÁI CÀ + CỨNG ĐẦU)",
+      "category": "Trừ sâu/côn trùng/nhện",
+      "formulation": "EC",
+      "active_summary": "Emamectin benzoate: 5,8% w/w (nhãn ghi B1a 90%, B1b 10%)",
+      "photo_evidence": "SP_076_100.zip::SP087_Anh01.png; SP_076_100.zip::SP087_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Emamectin benzoate": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB ghi nhận nguy hại cấp tính đối với động vật có vú, chim và ong",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/1326.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/1326.htm"
+    },
+    {
+      "id": "SP088",
+      "name": "THUỐC TRỪ SÂU PROFAST 210EC",
+      "category": "Trừ sâu/côn trùng/nhện",
+      "formulation": "EC",
+      "active_summary": "alpha-Cypermethrin: 10 g/L; Profenofos: 200 g/L",
+      "photo_evidence": "SP_076_100.zip::SP088_Anh01.png; SP_076_100.zip::SP088_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "alpha-Cypermethrin": {
+          "environmental_fate": "Cao",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB cảnh báo độc tính với thủy sinh, ong và động vật có vú",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/24.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/538.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/24.htm"
+    },
+    {
+      "id": "SP090",
+      "name": "THUỐC TRỪ SÂU ROVERUSA 600EC",
+      "category": "Trừ sâu/côn trùng/nhện",
+      "formulation": "EC",
+      "active_summary": "Buprofezin: 100 g/L; Fenobucarb: 500 g/L",
+      "photo_evidence": "SP_076_100.zip::SP090_Anh01.png; SP_076_100.zip::SP090_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/100.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/1183.htm"
+    },
+    {
+      "id": "SP092",
+      "name": "SẠCH RẦY – NOMIDA 10WP",
+      "category": "Trừ sâu",
+      "formulation": "WP",
+      "active_summary": "Imidacloprid: 10% w/w",
+      "photo_evidence": "SP_076_100.zip::SP092_Anh01.png; SP_076_100.zip::SP092_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "0,25–0,30 kg/ha; 10 g/14–16 lít nước",
+      "label_preharvest_interval_if_read": "7 ngày",
+      "exposure_routes_reference": "Bụi lúc cân pha; sương phun; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/397.htm"
+    },
+    {
+      "id": "SP093",
+      "name": "SẠCH SÂU – SAMXACARB 145SC",
+      "category": "Trừ sâu",
+      "formulation": "RB",
+      "active_summary": "Indoxacarb: 14,5% w/w",
+      "photo_evidence": "SP_076_100.zip::SP093_Anh01.jpg; SP_076_100.zip::SP093_Anh02.jpg",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "0,3 lít/ha; 8,5 ml/bình 18–20 lít nước",
+      "label_preharvest_interval_if_read": "7 ngày",
+      "exposure_routes_reference": "Da/mắt; hô hấp; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/399.htm"
+    },
+    {
+      "id": "SP094",
+      "name": "SAMIDA 70WG",
+      "category": "Trừ sâu",
+      "formulation": "WG",
+      "active_summary": "Imidacloprid: 70% w/w",
+      "photo_evidence": "SP_076_100.zip::SP094_Anh01.jpg; SP_076_100.zip::SP094_Anh02.jpg",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "40 g/ha (theo nhãn); 10 g/20–25 lít nước",
+      "label_preharvest_interval_if_read": "7 ngày",
+      "exposure_routes_reference": "Bụi lúc cân pha; sương phun; da/mắt",
+      "exposure_prevention_reference": "Pha nơi thông thoáng, giảm bụi; kiểm soát trôi dạt và nước rửa dụng cụ.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/iupac/Reports/397.htm"
+    },
+    {
+      "id": "SP097",
+      "name": "SANSINATE 200SL – THUỐC TRỪ CỎ",
+      "category": "Trừ cỏ",
+      "formulation": "SL",
+      "active_summary": "Glufosinate-ammonium: 200 g/L",
+      "photo_evidence": "SP_076_100.zip::SP097_Anh01.png; SP_076_100.zip::SP097_Anh02.png; SP_076_100.zip::SP097_Anh03.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Glufosinate-ammonium": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Vừa",
+          "human_health": "Cao",
+          "summary": "PPDB ghi nhận tín hiệu ảnh hưởng sinh sản/phát triển và thần kinh",
+          "caution": "PHT là cảnh báo mối nguy của hoạt chất, không phải mức rủi ro sản phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/372.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/372.htm"
+    },
+    {
+      "id": "SP098",
+      "name": "THUỐC TRỪ BỆNH – SCORE 250EC (HÃNG SYNGENTA)",
+      "category": "Trừ bệnh",
+      "formulation": "EC",
+      "active_summary": "Difenoconazole: 250 g/L",
+      "photo_evidence": "SP_076_100.zip::SP098_Anh01.png; SP_076_100.zip::SP098_Anh02.png",
+      "evidence_level": "B – Ảnh + dữ liệu học sinh; chờ đọc nhãn chi tiết",
+      "label_verified": false,
+      "label_dose_if_read": "",
+      "label_preharvest_interval_if_read": "",
+      "exposure_routes_reference": "Văng bắn vào mắt/da; hít sương phun nếu phun; nuốt nhầm",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Difenoconazole": {
+          "environmental_fate": "Cao",
+          "ecotoxicity": "Cao",
+          "human_health": "Cao",
+          "summary": "PPDB ghi nhận nguy hại với chim và Daphnia khi phơi nhiễm mạn; dấu hiệu gây rối loạn nội tiết",
+          "caution": "Không suy ra phân loại GHS chế phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/230.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/230.htm"
+    },
+    {
+      "id": "SP099",
+      "name": "ACPRATIN 250EC – hiệu SHEPEMEC",
+      "category": "Trừ sâu",
+      "formulation": "EC",
+      "active_summary": "Quinalphos: 230 g/L; Abamectin: 20 g/L",
+      "photo_evidence": "SP_076_100.zip::SP099_Anh01.png; SP_076_100.zip::SP099_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "0,5 lít/ha; 20 ml/bình 18–20 lít nước",
+      "label_preharvest_interval_if_read": "7 ngày",
+      "exposure_routes_reference": "Văng bắn khi pha; sương phun; da/mắt, hô hấp",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {},
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/bpdb/Reports/8.htm; https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/576.htm"
+    },
+    {
+      "id": "SP100",
+      "name": "SHINA 18SL",
+      "category": "Trừ cỏ",
+      "formulation": "SL",
+      "active_summary": "Glufosinate-ammonium: 18% w/w (tương đương 200 g/L). Chất hỗ trợ phun SILWET: 0,25%",
+      "photo_evidence": "SP_076_100.zip::SP100_Anh01.png; SP_076_100.zip::SP100_Anh02.png",
+      "evidence_level": "A – Đã đối chiếu nhãn chi tiết",
+      "label_verified": true,
+      "label_dose_if_read": "3,0 lít/ha; 100 ml/20 lít nước hoặc 1 lít/phuy 200 lít nước",
+      "label_preharvest_interval_if_read": "Nhãn ghi: không xác định",
+      "exposure_routes_reference": "Văng bắn khi pha; sương phun; da/mắt, hô hấp",
+      "exposure_prevention_reference": "Hạn chế giọt bắn, sương phun và trôi dạt; tránh làm ô nhiễm nước mặt.",
+      "active_ingredient_hazard_reference": {
+        "Glufosinate-ammonium": {
+          "environmental_fate": "Vừa",
+          "ecotoxicity": "Vừa",
+          "human_health": "Cao",
+          "summary": "PPDB ghi nhận tín hiệu ảnh hưởng sinh sản/phát triển và thần kinh",
+          "caution": "PHT là cảnh báo mối nguy của hoạt chất, không phải mức rủi ro sản phẩm",
+          "source": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/372.htm"
+        }
+      },
+      "formulated_product_ghs_status": "CHƯA XÁC MINH GHS CỦA TOÀN CHẾ PHẨM",
+      "sources": "https://aeru.herts.ac.uk/aeru/ppdb/en/Reports/372.htm"
+    }
+  ]
+}

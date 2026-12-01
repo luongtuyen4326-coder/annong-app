@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16231F">
+<title>AnNông — Tra cứu & cảnh báo tình huống dùng thuốc BVTV</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EFF2ED; --paper:#FAFAF6; --ink:#16231F; --ink-soft:#4A554F; --line:#CDD1C4;
+  --primary:#1F5C4E; --primary-ink:#F2F7F4; --amber:#C97A2B;
+  --m1:#2F8F5B; --m2:#B8860B; --m3:#C9622B; --stop:#A93226;
+  --radius-s:6px; --radius-m:12px; --shadow:0 6px 20px rgba(22,35,31,.14);
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;}
+.app{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;}
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 10px calc(16px + env(safe-area-inset-left));border-bottom:1px solid var(--line);}
+.topbar-title{font-family:'IBM Plex Serif',serif;font-weight:600;font-size:21px;margin:0;display:flex;align-items:baseline;gap:0;}
+.topbar-title .mark{color:var(--primary);}
+.topbar-sub{font-size:11.5px;color:var(--ink-soft);margin:2px 0 0;}
+.search-wrap{margin-top:10px;}
+.search-input{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:var(--radius-s);padding:10px 12px;font-size:15px;font-family:inherit;color:var(--ink);}
+.search-input:focus{outline:2px solid var(--primary);outline-offset:-1px;}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{flex:none;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);font:500 12.5px inherit;font-family:inherit;padding:7px 12px;border-radius:99px;white-space:nowrap;}
+.chip.active{background:var(--ink);border-color:var(--ink);color:var(--primary-ink);}
+.content{flex:1;padding:12px 12px 96px;}
+.view{display:none;} .view.active{display:block;}
+.count-line{font-size:12px;color:var(--ink-soft);margin:2px 2px 10px;}
+.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;max-width:560px;margin:0 auto;background:var(--paper);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));}
+.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:var(--ink-soft);font:500 10.5px inherit;font-family:inherit;padding:6px 2px 4px;}
+.tab-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;}
+.tab-btn.active{color:var(--primary);font-weight:700;}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-m);padding:13px 15px;margin-bottom:10px;}
+.card.tap{cursor:pointer;} .card.tap:active{background:#F1F4EE;}
+.card-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.card-title{font-family:'IBM Plex Serif',serif;font-weight:600;font-size:15.5px;margin:0 0 3px;line-height:1.3;}
+.card-sub{font-size:12.5px;color:var(--ink-soft);margin:0 0 7px;line-height:1.45;}
+.tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
+.tag{font-size:11px;background:var(--bg);color:var(--primary);border-radius:99px;padding:3px 9px;font-weight:600;}
+.tag.gray{color:var(--ink-soft);}
+.badge{font-size:10.5px;border-radius:5px;padding:2px 7px;font-weight:700;border:1px solid;}
+.badge.ok{color:var(--m1);border-color:var(--m1);} .badge.wait{color:var(--ink-soft);border-color:var(--line);}
+.chev{color:var(--ink-soft);font-size:20px;line-height:1;}
+.empty{text-align:center;padding:40px 20px;color:var(--ink-soft);font-size:14px;}
+/* ---- sheet ---- */
+.backdrop{position:fixed;inset:0;background:rgba(22,35,31,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .18s;}
+.backdrop.open{opacity:1;pointer-events:auto;}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--paper);border-radius:18px 18px 0 0;z-index:41;padding:14px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .22s cubic-bezier(.32,.72,0,1);box-shadow:var(--shadow);max-height:90vh;overflow-y:auto;}
+.sheet.open{transform:none;}
+.handle{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px;}
+.s-name{font-family:'IBM Plex Serif',serif;font-size:19px;font-weight:600;line-height:1.3;margin:0 0 4px;}
+.s-id{font:500 11.5px 'IBM Plex Mono',monospace;color:var(--ink-soft);}
+.sec{margin-top:16px;}
+.sec h3{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin:0 0 8px;font-weight:700;}
+.note{border-radius:var(--radius-s);padding:10px 12px;font-size:13px;line-height:1.5;margin-top:10px;}
+.note.info{background:#EAF1F6;color:#23455E;} .note.warn{background:#FDF2E3;color:#6B4311;} .note.gray{background:var(--bg);color:var(--ink-soft);} .note.stop{background:#FBEAE8;color:#7A2219;}
+.ing{border:1px solid var(--line);border-radius:var(--radius-s);padding:10px 12px;margin-bottom:8px;background:#fff;}
+.ing-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;}
+.ing-name{font-weight:700;font-size:14.5px;} .ing-amt{font:500 12.5px 'IBM Plex Mono',monospace;color:var(--primary);text-align:right;}
+.ing-meta{font-size:12px;color:var(--ink-soft);margin-top:4px;line-height:1.5;}
+.pht{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}
+.pht span{font-size:11px;border:1px solid var(--line);border-radius:5px;padding:2px 7px;background:var(--bg);}
+.pht b{font-weight:700;}
+.kv{display:grid;grid-template-columns:118px 1fr;gap:6px 10px;font-size:13px;line-height:1.5;}
+.kv dt{color:var(--ink-soft);font-size:12px;} .kv dd{margin:0;word-break:break-word;}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--radius-s);border:1px solid var(--line);background:#e4e8df;cursor:zoom-in;}
+.gal-empty{font-size:12.5px;color:var(--ink-soft);}
+.links a{display:block;font-size:12.5px;color:#23587A;word-break:break-all;margin-bottom:5px;}
+.btn{display:block;width:100%;border:none;border-radius:var(--radius-s);padding:13px 16px;font:700 14.5px inherit;font-family:inherit;background:var(--primary);color:var(--primary-ink);margin-top:12px;}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-weight:600;}
+.btn:active{opacity:.85;}
+.fine{font-size:11.5px;color:var(--ink-soft);line-height:1.5;margin-top:12px;}
+/* ---- assess ---- */
+.q-card{padding:13px 14px;} .q-card.miss{border-color:var(--stop);box-shadow:0 0 0 1px var(--stop);}
+.q-label{font-weight:700;font-size:14px;margin:0 0 9px;line-height:1.4;} .q-letter{font:600 11px 'IBM Plex Mono',monospace;background:var(--ink);color:#fff;border-radius:4px;padding:1px 5px;margin-right:6px;}
+.opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:var(--radius-s);padding:11px 12px;font:400 13.5px inherit;font-family:inherit;color:var(--ink);margin-bottom:7px;line-height:1.4;}
+.opt .dot{width:17px;height:17px;border-radius:50%;border:1.5px solid var(--line);flex:none;margin-top:1px;}
+.opt.sel{border-color:var(--primary);background:#EAF2EE;font-weight:600;} .opt.sel .dot{border-color:var(--primary);background:radial-gradient(var(--primary) 45%,transparent 50%);}
+.pick-wrap{position:relative;}
+.pick-in{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:var(--radius-s);padding:12px;font:500 14px inherit;font-family:inherit;color:var(--ink);-webkit-appearance:none;appearance:none;}
+.pick-in:focus{outline:2px solid var(--primary);outline-offset:1px;}
+.pick-list{margin-top:6px;border:1px solid var(--line);border-radius:var(--radius-s);background:var(--paper);overflow:hidden;max-height:min(46vh,340px);overflow-y:auto;}
+.pick-list[hidden]{display:none;}
+.pick-item{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 12px;font-family:inherit;color:var(--ink);cursor:pointer;}
+.pick-item:first-child{border-top:0;}
+.pick-item:hover,.pick-item.act{background:#E9F1EC;}
+.pick-item b{display:block;font-size:14px;}
+.pick-item span{display:block;font-size:12px;color:var(--ink-soft);margin-top:2px;}
+.pick-empty{padding:12px;font-size:13px;color:var(--ink-soft);}
+select.pick{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:var(--radius-s);padding:12px;font:500 14px inherit;font-family:inherit;color:var(--ink);}
+.prod-sum{font-size:12.5px;color:var(--ink-soft);line-height:1.5;margin-top:10px;}
+.result{border-radius:var(--radius-m);padding:18px 16px;color:#fff;margin-top:14px;}
+.result.M1{background:var(--m1);} .result.M2{background:var(--m2);} .result.M3{background:var(--m3);} .result.DUNG{background:var(--stop);}
+.r-kicker{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;opacity:.92;font-weight:600;}
+.r-title{font-family:'IBM Plex Serif',serif;font-size:23px;font-weight:700;line-height:1.25;margin:5px 0 8px;}
+.r-score{font:500 13px 'IBM Plex Mono',monospace;opacity:.95;} .r-msg{font-size:13.5px;line-height:1.5;margin-top:8px;opacity:.97;}
+.factor{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.45;}
+.factor:last-child{border-bottom:none;}
+.f-pts{flex:none;width:34px;height:34px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;font:600 12px 'IBM Plex Mono',monospace;}
+.f-pts.zero{color:var(--m1);} .f-pts.pos{background:#FDF2E3;color:#8A5A12;} .f-pts.stop{background:#FBEAE8;color:var(--stop);}
+.factor b{display:block;font-size:12px;color:var(--ink-soft);font-weight:600;}
+details{margin-top:10px;} summary{font-weight:600;font-size:13.5px;cursor:pointer;padding:6px 0;}
+.rule-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0;}
+.rule-table td,.rule-table th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top;}
+.rule-table th{font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em;}
+.pill-stop{color:var(--stop);font-weight:700;font-size:11px;}
+.hero{background:var(--primary);color:var(--primary-ink);border-radius:var(--radius-m);padding:16px;margin-bottom:12px;}
+.hero h2{font-family:'IBM Plex Serif',serif;font-size:17px;margin:0 0 6px;} .hero p{font-size:13px;line-height:1.5;margin:0;opacity:.95;}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:60;display:none;align-items:center;justify-content:center;padding:12px;}
+.lightbox.open{display:flex;} .lightbox img{max-width:100%;max-height:100%;border-radius:6px;} .lb-close{position:absolute;top:12px;right:14px;color:#fff;font-size:30px;background:none;border:none;line-height:1;}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;padding:10px 14px;border-radius:8px;z-index:70;display:none;max-width:90%;}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <h1 class="topbar-title"><span class="mark">An</span>Nông</h1>
+    <p class="topbar-sub" id="sub">Tra cứu thuốc BVTV và cảnh báo tình huống sử dụng · Sơn La</p>
+    <div id="search-zone">
+      <div class="search-wrap"><input class="search-input" id="q" type="search" placeholder="Tên thuốc, hoạt chất hoặc số CAS…" autocomplete="off"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="view active" id="view-search">
+      <div class="count-line" id="count"></div>
+      <div id="list"></div>
+    </section>
+
+    <section class="view" id="view-assess">
+      <div class="card">
+        <p class="q-label" style="margin-bottom:8px;">Chọn sản phẩm cần đánh giá</p>
+        <div class="pick-wrap">
+          <input type="search" class="pick-in" id="pick-q" placeholder="Nhập tên thuốc hoặc hoạt chất…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Tìm sản phẩm cần đánh giá" role="combobox" aria-expanded="false" aria-controls="pick-list">
+          <input type="hidden" id="pick" value="">
+          <div class="pick-list" id="pick-list" role="listbox" hidden></div>
+        </div>
+        <div class="prod-sum" id="prod-sum"></div>
+      </div>
+      <div id="questions"></div>
+      <button class="btn" id="go">Xem cảnh báo tình huống</button>
+      <div id="result"></div>
+    </section>
+
+    <section class="view" id="view-about"><div id="about"></div></section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab-btn active" data-view="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Tra cứu</span></button>
+    <button class="tab-btn" data-view="assess"><svg viewBox="0 0 24 24"><path d="M12 2L3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7l-9-5z"/><path d="M9 12l2 2 4-4"/></svg><span>Đánh giá</span></button>
+    <button class="tab-btn" data-view="about"><svg viewBox="0 0 24 24"><path d="M12 6.5C10.4 5.2 8.2 4.7 3.8 4.9v13.2c4.4-.2 6.6.3 8.2 1.6 1.6-1.3 3.8-1.8 8.2-1.6V4.9c-4.4-.2-6.6.3-8.2 1.6z"/><path d="M12 6.5v13.2"/></svg><span>Nguyên tắc</span></button>
+  </nav>
+
+  <div class="backdrop" id="backdrop"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="handle"></div><div id="sheet-body"></div></div>
+  <div class="lightbox" id="lb"><button class="lb-close" id="lb-x" aria-label="Đóng">×</button><img id="lb-img" alt=""></div>
+  <div class="toast" id="toast"></div>
+</div>
+<script src="data.js"></script>
+<script src="kich-ban.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

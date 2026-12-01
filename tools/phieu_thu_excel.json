@@ -1,0 +1,102 @@
+[
+ {
+  "id": "SP001",
+  "T": "Đong, pha thuốc",
+  "B": "Có đủ đồ bảo hộ phù hợp",
+  "N": "Làm theo đúng hướng dẫn đã biết rõ",
+  "M": "Đã kiểm tra khu vực và bảo đảm điều kiện phù hợp",
+  "S": 0,
+  "stop": "KHÔNG",
+  "result": "ĐÃ KIỂM TRA ĐIỀU KIỆN CƠ BẢN"
+ },
+ {
+  "id": "SP001",
+  "T": "Phun thuốc",
+  "B": "Có bảo hộ nhưng chưa đầy đủ",
+  "N": "Làm theo đúng hướng dẫn đã biết rõ",
+  "M": "Chưa kiểm tra đầy đủ khu vực xung quanh",
+  "S": 2,
+  "stop": "KHÔNG",
+  "result": "CẦN BỔ SUNG TRƯỚC KHI SỬ DỤNG"
+ },
+ {
+  "id": "SP003",
+  "T": "Đong, pha thuốc",
+  "B": "Có bảo hộ nhưng chưa đầy đủ",
+  "N": "Làm theo đúng hướng dẫn đã biết rõ",
+  "M": "Chưa kiểm tra đầy đủ khu vực xung quanh",
+  "S": 2,
+  "stop": "KHÔNG",
+  "result": "CẦN BỔ SUNG TRƯỚC KHI SỬ DỤNG"
+ },
+ {
+  "id": "SP031",
+  "T": "Phun thuốc",
+  "B": "Có đủ đồ bảo hộ phù hợp",
+  "N": "Làm theo đúng hướng dẫn đã biết rõ",
+  "M": "Có nguy cơ ảnh hưởng đến người, vật nuôi hoặc nguồn nước",
+  "S": 2,
+  "stop": "DỪNG",
+  "result": "DỪNG – KHẮC PHỤC TRƯỚC KHI SỬ DỤNG"
+ },
+ {
+  "id": "SP002",
+  "T": "Đặt bả",
+  "B": "Có đủ đồ bảo hộ phù hợp",
+  "N": "Làm theo đúng hướng dẫn đã biết rõ",
+  "M": "Có nguy cơ ảnh hưởng đến người, vật nuôi hoặc nguồn nước",
+  "S": 2,
+  "stop": "DỪNG",
+  "result": "DỪNG – KHẮC PHỤC TRƯỚC KHI SỬ DỤNG"
+ },
+ {
+  "id": "SP039",
+  "T": "Phun thuốc",
+  "B": "Không có đồ bảo hộ cần thiết",
+  "N": "Làm theo đúng hướng dẫn đã biết rõ",
+  "M": "Đã kiểm tra khu vực và bảo đảm điều kiện phù hợp",
+  "S": 2,
+  "stop": "DỪNG",
+  "result": "DỪNG – KHẮC PHỤC TRƯỚC KHI SỬ DỤNG"
+ },
+ {
+  "id": "SP064",
+  "T": "Đong, pha thuốc",
+  "B": "Có đủ đồ bảo hộ phù hợp",
+  "N": "Chưa rõ liều lượng hoặc cách dùng",
+  "M": "Đã kiểm tra khu vực và bảo đảm điều kiện phù hợp",
+  "S": 1,
+  "stop": "DỪNG",
+  "result": "DỪNG – KHẮC PHỤC TRƯỚC KHI SỬ DỤNG"
+ },
+ {
+  "id": "SP099",
+  "T": "Vệ sinh dụng cụ hoặc thu gom bao bì",
+  "B": "Có bảo hộ nhưng chưa đầy đủ",
+  "N": "Làm theo đúng hướng dẫn đã biết rõ",
+  "M": "Chưa kiểm tra đầy đủ khu vực xung quanh",
+  "S": 2,
+  "stop": "KHÔNG",
+  "result": "CẦN BỔ SUNG TRƯỚC KHI SỬ DỤNG"
+ },
+ {
+  "id": "SP001",
+  "T": "Chỉ xem thông tin thuốc",
+  "B": "Có đủ đồ bảo hộ phù hợp",
+  "N": "Làm theo đúng hướng dẫn đã biết rõ",
+  "M": "Đã kiểm tra khu vực và bảo đảm điều kiện phù hợp",
+  "S": null,
+  "stop": "CHỈ TRA CỨU",
+  "result": "CHỈ XEM THÔNG TIN"
+ },
+ {
+  "id": "SP028",
+  "T": "Phun thuốc",
+  "B": "Có đủ đồ bảo hộ phù hợp",
+  "N": "Làm theo đúng hướng dẫn đã biết rõ",
+  "M": "Đã kiểm tra khu vực và bảo đảm điều kiện phù hợp",
+  "S": 0,
+  "stop": "KHÔNG",
+  "result": "ĐÃ KIỂM TRA ĐIỀU KIỆN CƠ BẢN"
+ }
+]
